@@ -206,7 +206,7 @@ function tapTwice(btn, label, fn){
 function load(n){
   if(CACHE[n]) return Promise.resolve(CACHE[n]);
   if(INL && INL[n]){ CACHE[n] = INL[n]; return Promise.resolve(CACHE[n]); }
-  return fetch('data/b' + pad(n) + '.json').then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(d){ CACHE[n] = d; return d; });
+  return fetch('b' + pad(n) + '.json').then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(d){ CACHE[n] = d; return d; });
 }
 function loadMany(list){ return Promise.all(list.map(load)); }
 function allNums(){ return META.map(function(m){ return m.n; }); }
