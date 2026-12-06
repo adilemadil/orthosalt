@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OrthoSalt · ringkasan 18 bab ortopedi</title>
-<meta name="description" content="OrthoSalt: ringkasan, kartu hafalan, dan latihan soal 18 bab ortopedi. Alat belajar pribadi nonkomersial.">
+<meta name="description" content="OrthoSalt: ringkasan, kartu hafalan, dan latihan soal 18 bab ortopedi. Gratis dan tanpa iklan.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="OrthoSalt">
 <meta property="og:description" content="Ringkasan, kartu hafalan, dan latihan soal 18 bab ortopedi.">
@@ -23,7 +23,10 @@
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
-header.top h1{margin:0;font-size:18px;letter-spacing:.2px}
+header.top h1{margin:0;font-size:18px;letter-spacing:.2px;padding-right:96px}
+header.top .instbtn{position:absolute;right:14px;top:calc(8px + env(safe-area-inset-top));min-height:36px;padding:6px 13px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font:700 13.5px system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+header.top .instbtn[hidden]{display:none}
+.support{border-color:var(--acc)} .support p{margin:8px 0}
 header.top p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
 main{max-width:860px;margin:0 auto;padding:14px 14px 28px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -164,6 +167,7 @@ mark{background:rgba(251,191,36,.35);color:inherit;border-radius:3px;padding:0 1
 <body>
 <header class="top">
   <h1>OrthoSalt</h1>
+  <button class="instbtn" id="inst" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Pasang</button>
   <p>Textbook of Disorders and Injuries of the Musculoskeletal System · ringkasan 18 bab</p>
 </header>
 <main id="app"></main>
@@ -245,7 +249,7 @@ function snippet(txt, t0){
   return (a>0?'…':'') + esc(txt.slice(a,i)) + '<mark>' + esc(txt.slice(i, i+t0.length)) + '</mark>' + esc(txt.slice(i+t0.length, b)) + (b<txt.length?'…':'');
 }
 function viewHome(){
-  $app.innerHTML = '<h2>18 bab ortopedi</h2><input type="search" id="gq" placeholder="Cari di semua bab: istilah, angka, topik…" autocomplete="off"><div id="glist"></div>';
+  $app.innerHTML = '<h2>18 bab ortopedi</h2><input type="search" id="gq" placeholder="Cari di semua bab: istilah, angka, topik…" autocomplete="off"><div id="glist"></div>' + supportCard();
   var inp = el('gq'), box = el('glist'), tm = null;
   function chapters(){ box.innerHTML = META.map(chapRow).join(''); }
   function search(){
@@ -617,15 +621,56 @@ function finishSim(){
   lsSet('wrong', wrong);
 }
 
+/* ---------- PASANG + DUKUNGAN ---------- */
+var deferredPrompt = null;
+function isStandalone(){ try{ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }catch(e){ return false; } }
+function platform(){
+  var ua = navigator.userAgent || '';
+  if(/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if(/Android/.test(ua)) return 'android';
+  return 'desktop';
+}
+function supportCard(){
+  return '<div class="card support"><h3>Dukung OrthoSalt</h3><p>OrthoSalt gratis dan tanpa iklan. Kalau membantu belajarmu, kamu bisa mendukung pengembangannya dengan traktir kopi lewat Saweria. Sukarela, berapa pun nilainya.</p><p><a class="btn pri" href="https://saweria.co/adilemadil" target="_blank" rel="noopener noreferrer">☕ Traktir kopi</a></p><p class="small">Untuk pengembangan aplikasi (skema, soal, dan tampilan), bukan untuk isi buku. Metode bayar mengikuti yang tersedia di Saweria, termasuk QRIS dan e-wallet.</p></div>';
+}
+function viewPasang(){
+  var pf = platform();
+  var G = {
+    ios: ['iPhone / iPad (Safari)', '<ol><li>Buka alamat ini di <b>Safari</b> (bukan Chrome atau browser lain).</li><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) di bilah Safari.</li><li>Gulir, pilih <b>“Tambahkan ke Layar Utama”</b>, lalu ketuk <b>Tambah</b>.</li></ol><p class="small">iPhone tidak punya tombol pasang otomatis seperti Android; jalurnya hanya lewat menu Bagikan.</p>'],
+    android: ['Android (Chrome)', '<ol><li>Buka alamat ini di <b>Chrome</b>.</li><li>Ketuk menu <b>⋮</b> di pojok kanan atas.</li><li>Pilih <b>“Instal aplikasi”</b> (atau “Tambahkan ke layar utama”).</li></ol>'],
+    desktop: ['Laptop (Chrome / Edge)', '<ol><li>Buka alamat ini di Chrome atau Edge.</li><li>Klik ikon pasang di ujung kanan kolom alamat, atau lewat menu ⋮ / ⋯ pilih <b>Instal OrthoSalt</b> (Edge: Apps → Install this site as an app).</li></ol><p class="small">Firefox di laptop tidak mendukung pemasangan.</p>']
+  };
+  var order = [pf].concat(['ios','android','desktop'].filter(function(k){ return k !== pf; }));
+  var h = '<a class="back" href="#info">← Info</a><h2>Pasang di layar utama</h2>';
+  if(isStandalone()) h += '<div class="card"><p>Aplikasi ini sudah terpasang dan sedang dibuka dari layar utama.</p></div>';
+  order.forEach(function(k, i){
+    h += '<div class="card"'+(i===0?' style="border-color:var(--acc)"':'')+'><h3>'+G[k][0]+(i===0?' · perangkatmu':'')+'</h3>'+G[k][1]+'</div>';
+  });
+  h += '<div class="card"><p class="small">Setelah dibuka sekali dengan internet, semua bab tersimpan di perangkat dan aplikasi bisa dipakai tanpa internet.</p></div>';
+  $app.innerHTML = h;
+}
+function initInstall(){
+  var b = el('inst'); if(!b) return;
+  function upd(){ b.hidden = isStandalone(); }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; upd(); });
+  window.addEventListener('appinstalled', function(){ deferredPrompt = null; b.hidden = true; });
+  b.addEventListener('click', function(){
+    if(deferredPrompt){ var p = deferredPrompt; deferredPrompt = null; try{ p.prompt(); }catch(e){ location.hash = '#pasang'; } }
+    else location.hash = '#pasang';
+  });
+  upd();
+}
+
 /* ---------- INFO ---------- */
 function viewInfo(){
   var t = {sub:0, cards:0, mcq:0, isi:0, sec:0};
   META.forEach(function(m){ t.sub += m.nsub; t.cards += m.ncards; t.mcq += m.nmcq; t.isi += m.nisi; t.sec += m.secs.length; });
   var h = '<h2>Info</h2>';
   h += '<div class="card"><h3>Isi aplikasi</h3><p>18 bab, '+t.sub+' subbab ('+t.sec+' bagian ringkasan), '+t.cards+' kartu, '+t.mcq+' soal pilihan ganda, '+t.isi+' soal isian. Versi 1.0.</p></div>';
-  h += '<div class="card"><h3>Pasang di layar utama</h3><p><b>iPhone / iPad (Safari):</b> ketuk tombol Bagikan lalu “Tambahkan ke Layar Utama”.<br><b>Android (Chrome):</b> menu ⋮ lalu “Instal aplikasi” atau “Tambahkan ke layar utama”.<br>Setelah dibuka sekali dengan internet, semua bab tersimpan dan aplikasi bisa dipakai offline.</p></div>';
+  h += '<div class="card"><h3>Pasang di layar utama</h3><p><b>iPhone / iPad (Safari):</b> ketuk tombol Bagikan lalu “Tambahkan ke Layar Utama”.<br><b>Android (Chrome):</b> menu ⋮ lalu “Instal aplikasi” atau “Tambahkan ke layar utama”.<br>Setelah dibuka sekali dengan internet, semua bab tersimpan dan aplikasi bisa dipakai offline.</p><p><a class="btn" href="#pasang">Panduan pasang lengkap</a></p></div>';
   h += '<div class="card"><h3>Sumber</h3><p>Ringkasan ini disusun ulang dengan kalimat sendiri dari Robert Bruce Salter, <i>Textbook of Disorders and Injuries of the Musculoskeletal System</i>. Nomor halaman merujuk ke buku pada edisi yang dipakai penyusun. “Fig.” berarti nomor gambar di buku; gambar buku tidak ditampilkan di aplikasi ini. Skema bergambar (25 skema di 21 subbab) dibuat sendiri oleh penyusun, berlabel “Skema buatan sendiri”, dengan label yang mengikuti teks bab. Untuk detail dan konteks lengkap, baca buku aslinya.</p></div>';
   h += '<div class="card"><h3>Catatan penting</h3><ul><li>Bukan produk resmi dan tidak didukung oleh penulis maupun penerbit buku.</li><li>Teks berwarna <span class="ext">hijau-tosca</span> bertanda [Di luar teks] adalah tambahan penyusun (misalnya mnemonik), bukan isi buku.</li><li>Soal dan pembahasan dibuat sendiri berdasarkan isi bab; skor di aplikasi hanya untuk latihan mandiri.</li><li>Materi ini alat belajar, bukan panduan tata laksana pasien. Selalu rujuk pedoman klinis dan supervisor.</li></ul></div>';
+  h += supportCard();
   h += '<div class="card"><h3>Data di perangkat</h3><p class="small">Progres kartu, soal yang salah, dan skor tersimpan di perangkat ini saja.</p><button class="btn block" id="rall">Hapus semua progres</button></div>';
   $app.innerHTML = h;
   tapTwice(el('rall'), 'Ketuk lagi untuk menghapus', function(){ ['cards','wrong','best','sim','scope'].forEach(function(k){ delete mem[k]; try{ localStorage.removeItem(KEY+k); }catch(e){} }); viewInfo(); });
@@ -636,7 +681,7 @@ function route(){
   rid++; clearInterval(simTimer);
   var raw = (location.hash || '#bab').replace(/^#/, ''), i = raw.indexOf('-');
   var tab = (i < 0 ? raw : raw.slice(0, i)) || 'bab', arg = i < 0 ? '' : raw.slice(i + 1);
-  var cur = tab==='baca' ? 'bab' : (tab==='kartulist' ? 'kartu' : tab);
+  var cur = tab==='baca' ? 'bab' : (tab==='kartulist' ? 'kartu' : (tab==='pasang' ? 'info' : tab));
   renderTabs(cur);
   window.scrollTo(0,0);
   if(tab==='bab') return arg ? viewChapter(+arg) : viewHome();
@@ -650,9 +695,11 @@ function route(){
     return viewLatihanMenu();
   }
   if(tab==='simulasi') return arg==='jalan' ? viewSimulasiRun() : viewSimulasiMenu();
+  if(tab==='pasang') return viewPasang();
   if(tab==='info') return viewInfo();
   location.hash = '#bab';
 }
+initInstall();
 window.addEventListener('hashchange', route);
 route();
 try{ if('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(e){}
